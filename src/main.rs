@@ -38,6 +38,7 @@ mod locale;
 mod location;
 mod logind_session;
 mod theme;
+mod toolkit;
 mod time;
 mod ups;
 mod utils;
@@ -726,7 +727,7 @@ async fn main() -> ExitCode {
                                 {
                                     log::error!("Failed to send theme mode update {err:?}");
                                 }
-                            } else if id.as_str() == cosmic::config::ID {
+                            } else if id.as_str() == toolkit::ID {
                                 if let Err(err) =
                                     theme_tx.send(theme::ThemeMsg::Tk(key.clone())).await
                                 {

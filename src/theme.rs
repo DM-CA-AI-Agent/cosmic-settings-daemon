@@ -8,8 +8,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::bail;
 use chrono::{DateTime, Days, Local};
-use cosmic::config::CosmicTk;
-use cosmic::theme::CosmicTheme;
+use crate::toolkit::CosmicTk;
 use cosmic_config::{ConfigGet, CosmicConfigEntry};
 use cosmic_theme::{Theme, ThemeMode};
 
@@ -158,8 +157,8 @@ pub async fn watch_theme(
 
     set_gnome_button_layout(tk.show_maximize, tk.show_minimize);
 
-    let light_helper = CosmicTheme::light_config()?;
-    let dark_helper = CosmicTheme::dark_config()?;
+    let light_helper = Theme::light_config()?;
+    let dark_helper = Theme::dark_config()?;
 
     let theme = load_theme(if theme_mode.is_dark {
         &dark_helper
